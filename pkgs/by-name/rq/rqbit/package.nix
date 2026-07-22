@@ -2,7 +2,9 @@
   lib,
   stdenv,
   rustPlatform,
+  applyPatches,
   fetchFromGitHub,
+  fetchpatch,
   installShellFiles,
   pkg-config,
   aws-lc,
@@ -18,11 +20,20 @@ let
 
   version = "9.1.0";
 
-  src = fetchFromGitHub {
-    owner = "ikatson";
-    repo = "rqbit";
-    rev = "v${version}";
-    hash = "sha256-qY40Yx+OyiwNP/pht0RFMJhgcFsKPz4rymUmANEJOBw=";
+  src = applyPatches {
+    src = fetchFromGitHub {
+      owner = "ikatson";
+      repo = "rqbit";
+      rev = "v${version}";
+      hash = "sha256-qY40Yx+OyiwNP/pht0RFMJhgcFsKPz4rymUmANEJOBw=";
+    };
+
+    patches = [
+      (fetchpatch {
+        url = "https://github.com/ikatson/rqbit/commit/c8e38a0b5e8a5f2b75d589b7a8597b6f3e1b00d9.patch";
+        hash = "sha256-6UghcH62DRWdtsO/a2JBV3890eJHiPWND9e0izb7CBY=";
+      })
+    ];
   };
 
   rqbit-webui = buildNpmPackage {
