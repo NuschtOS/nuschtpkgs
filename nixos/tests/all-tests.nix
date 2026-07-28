@@ -1632,6 +1632,7 @@ in
   retroarch = runTest ./retroarch.nix;
   retroarch-wrapper = runTest ./retroarch-wrapper.nix;
   ringboard = runTest ./ringboard.nix;
+  ripe-atlas-probe = runTest ./ripe-atlas-probe.nix;
   rke2 = import ./rancher {
     inherit lib pkgs;
     runTest = runTestOn [
