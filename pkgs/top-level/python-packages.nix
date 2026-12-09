@@ -3561,6 +3561,8 @@ self: super: with self; {
 
   comet-ml = callPackage ../development/python-modules/comet-ml { };
 
+  comrak = callPackage ../development/python-modules/comrak { };
+
   cometblue-lite = callPackage ../development/python-modules/cometblue-lite { };
 
   cometx = callPackage ../development/python-modules/cometx { };
